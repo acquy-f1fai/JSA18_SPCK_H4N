@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#eaf0f7">
+    <meta name="description" content="Bảng điều khiển minh họa cho dữ liệu demo Worknest.">
+    <title>Worknest Studio — Bảng điều khiển demo</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="admin">
+    <div id="site-header"></div>
+
+    <main class="admin-page">
+        <section class="admin-topbar page-width">
+            <div>
+                <p class="admin-overline">WORKNEST STUDIO / 00</p>
+                <h1>Chào bạn,<br><span>đây là góc điều hành.</span></h1>
+                <p class="admin-intro">Một bản xem nhanh các tin mẫu, doanh nghiệp và hoạt động trên trình duyệt này.</p>
+            </div>
+            <div class="admin-demo-note"><span>DEMO SPACE</span><p>Dữ liệu minh họa · Chỉ lưu trong trình duyệt</p></div>
+        </section>
+
+        <section class="page-width admin-dashboard" aria-label="Tổng quan Worknest">
+            <div class="admin-kpi-grid">
+                <article class="admin-kpi-card admin-kpi-primary">
+                    <p>OPEN ROLES</p>
+                    <strong id="admin-job-count">0</strong>
+                    <span>Cơ hội trong dữ liệu demo</span>
+                </article>
+                <article class="admin-kpi-card">
+                    <p>COMPANIES</p>
+                    <strong id="admin-company-count">0</strong>
+                    <span>Hồ sơ doanh nghiệp mẫu</span>
+                </article>
+                <article class="admin-kpi-card">
+                    <p>NEW LISTINGS</p>
+                    <strong id="admin-new-job-count">0</strong>
+                    <span>Tin tạo trên trình duyệt này</span>
+                </article>
+                <article class="admin-kpi-card">
+                    <p>APPLICATION NOTES</p>
+                    <strong id="admin-application-count">0</strong>
+                    <span>Lượt ứng tuyển demo đã ghi</span>
+                </article>
+            </div>
+
+            <div class="admin-dashboard-grid">
+                <section class="admin-panel admin-jobs-panel">
+                    <div class="admin-panel-heading">
+                        <div>
+                            <p class="admin-overline">01 / ROLE DIRECTORY</p>
+                            <h2>Tin tuyển dụng</h2>
+                        </div>
+                        <a class="button button-dark" href="post-job.html">Tạo tin mẫu <span>↗</span></a>
+                    </div>
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Vị trí</th>
+                                    <th>Doanh nghiệp</th>
+                                    <th>Địa điểm</th>
+                                    <th>Loại tin</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-jobs-list"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section class="admin-panel admin-activity-panel">
+                    <div class="admin-panel-heading">
+                        <div>
+                            <p class="admin-overline">02 / RECENT ACTIVITY</p>
+                            <h2>Đơn ứng tuyển demo</h2>
+                        </div>
+                        <a class="admin-panel-link" href="applications.html">Mở danh sách ↗</a>
+                    </div>
+                    <div class="admin-activity-list" id="admin-applications-list"></div>
+                </section>
+
+                <section class="admin-panel admin-companies-panel">
+                    <div class="admin-panel-heading">
+                        <div>
+                            <p class="admin-overline">03 / COMPANY DIRECTORY</p>
+                            <h2>Những đội ngũ trong bản demo</h2>
+                        </div>
+                        <a class="admin-panel-link" href="companies.html">Mở danh bạ ↗</a>
+                    </div>
+                    <div class="admin-company-list" id="admin-companies-list"></div>
+                </section>
+
+                <aside class="admin-shortcuts-panel">
+                    <p class="admin-overline">QUICK ACCESS</p>
+                    <h2>Đi đến khu vực</h2>
+                    <a href="jobs.html">Tìm kiếm việc làm <span>↗</span></a>
+                    <a href="categories.html">Xem lĩnh vực nghề nghiệp <span>↗</span></a>
+                    <a href="career-advice.html">Góc ghi chú <span>↗</span></a>
+                    <a href="../index.html">Xem website Worknest <span>↗</span></a>
+                    <p class="admin-shortcuts-note">Bản xem trước này không có đăng nhập quản trị hay dữ liệu máy chủ.</p>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+</html>

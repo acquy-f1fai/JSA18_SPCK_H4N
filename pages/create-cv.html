@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#d5e9fa">
+    <meta name="description" content="Tạo bản nháp CV đơn giản và xem trước ngay trong Worknest.">
+    <title>Tạo CV nháp — Worknest</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="create-cv">
+    <div id="site-header"></div>
+
+    <main>
+        <section class="compact-hero">
+            <div class="page-width">
+                <p class="eyebrow">A LITTLE SPACE FOR YOUR NEXT CHAPTER</p>
+                <h1>Hồ sơ đầu tiên,<br><span class="script-word">the beginning.</span></h1>
+                <p class="page-intro">Ghi lại điều bạn muốn chia sẻ, rồi xem bản nháp thay đổi ngay bên cạnh.</p>
+            </div>
+        </section>
+
+        <section class="page-content page-width cv-page">
+            <div class="cv-intro-note">
+                <span class="cv-note-mark" aria-hidden="true">✳</span>
+                <p>Bản nháp được lưu trên trình duyệt này. Hãy tránh nhập thông tin nhạy cảm vào bản demo.</p>
+            </div>
+
+            <div class="cv-layout">
+                <form class="paper-form cv-form-panel" id="cv-form">
+                    <div>
+                        <p class="section-kicker">YOUR DETAILS</p>
+                        <h2>Điền từng chút một</h2>
+                    </div>
+                    <label class="form-field">
+                        <span>Tên hiển thị</span>
+                        <input name="name" type="text" maxlength="70" placeholder="Tên của bạn">
+                    </label>
+                    <label class="form-field">
+                        <span>Vai trò bạn đang hướng tới</span>
+                        <input name="headline" type="text" maxlength="90" placeholder="VD: Junior UI Designer">
+                    </label>
+                    <label class="form-field">
+                        <span>Email liên hệ</span>
+                        <input name="email" type="email" maxlength="120" placeholder="ban@example.com">
+                    </label>
+                    <label class="form-field">
+                        <span>Giới thiệu ngắn</span>
+                        <textarea name="summary" rows="4" maxlength="420" placeholder="Bạn thích làm gì, đang học điều gì hoặc muốn đóng góp ra sao?"></textarea>
+                    </label>
+                    <label class="form-field">
+                        <span>Kỹ năng, ngăn cách bằng dấu phẩy</span>
+                        <input name="skills" type="text" maxlength="220" placeholder="Figma, viết nội dung, làm việc nhóm">
+                    </label>
+                    <label class="form-field">
+                        <span>Học tập hoặc dự án đáng nhớ</span>
+                        <textarea name="education" rows="3" maxlength="300" placeholder="Một lớp học, hoạt động hoặc dự án bạn muốn kể"></textarea>
+                    </label>
+                    <div class="cv-form-actions">
+                        <button class="button button-dark" type="submit">Lưu bản nháp <span>↗</span></button>
+                        <button class="button button-outline" id="cv-print" type="button">In / lưu PDF</button>
+                    </div>
+                </form>
+
+                <section class="cv-preview-panel" aria-labelledby="cv-preview-heading">
+                    <div class="cv-preview-toolbar">
+                        <div>
+                            <p class="section-kicker">LIVE PREVIEW</p>
+                            <h2 id="cv-preview-heading">Bản xem trước</h2>
+                        </div>
+                        <span class="cv-preview-status"><span></span> LOCAL DRAFT</span>
+                    </div>
+                    <article class="cv-preview-paper" id="cv-preview" aria-live="polite">
+                        <header class="cv-preview-header">
+                            <p class="cv-preview-overline">WORKNEST / YOUR NEXT CHAPTER</p>
+                            <h2 id="cv-preview-name">Tên của bạn</h2>
+                            <p id="cv-preview-headline">Vai trò bạn đang hướng tới</p>
+                            <a id="cv-preview-email" href="mailto:ban@example.com">ban@example.com</a>
+                        </header>
+                        <section class="cv-preview-section">
+                            <h3>Giới thiệu</h3>
+                            <p id="cv-preview-summary">Một vài dòng về điều bạn yêu thích, những gì bạn đang học và nơi bạn muốn bắt đầu.</p>
+                        </section>
+                        <section class="cv-preview-section">
+                            <h3>Kỹ năng</h3>
+                            <ul class="cv-skill-list" id="cv-preview-skills">
+                                <li>Kỹ năng của bạn</li>
+                            </ul>
+                        </section>
+                        <section class="cv-preview-section">
+                            <h3>Học tập & dự án</h3>
+                            <p id="cv-preview-education">Thêm một lớp học, hoạt động hoặc dự án bạn muốn chia sẻ.</p>
+                        </section>
+                        <footer class="cv-preview-footer">A SMALL STEP IS STILL A STEP ✳</footer>
+                    </article>
+                </section>
+            </div>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+</html>

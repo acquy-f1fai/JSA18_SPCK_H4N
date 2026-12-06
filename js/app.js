@@ -76,7 +76,10 @@ function renderHeader() {
         { label: "Tìm việc", link: "pages/jobs.html", page: "jobs" },
         { label: "Ngành nghề", link: "pages/categories.html", page: "categories" },
         { label: "Doanh nghiệp", link: "pages/companies.html", page: "companies" },
-        { label: "Góc ghi chú", link: "pages/career-advice.html", page: "career-advice" }
+        { label: "Góc ghi chú", link: "pages/career-advice.html", page: "career-advice" },
+        { label: "Về Worknest", link: "pages/about.html", page: "about" },
+        { label: "Đăng nhập", link: "pages/login.html", page: "login", mobileOnly: true },
+        { label: "Tạo tài khoản", link: "pages/register.html", page: "register", mobileOnly: true }
     ];
 
     let navHTML = "";
@@ -85,7 +88,7 @@ function renderHeader() {
         const activeClass = currentPage === item.page ? "active" : "";
 
         navHTML += `
-            <a class="nav-link ${activeClass}" href="${getRootLink(item.link)}">
+            <a class="nav-link ${activeClass} ${item.mobileOnly ? "nav-auth-link" : ""}" href="${getRootLink(item.link)}" ${activeClass ? 'aria-current="page"' : ""}>
                 ${item.label}
             </a>
         `;
@@ -114,6 +117,7 @@ function renderHeader() {
                         Đã lưu <span class="saved-count" id="saved-count">0</span>
                     </a>
                     <a class="header-text-link" href="${getRootLink("pages/login.html")}">Đăng nhập</a>
+                    <a class="header-text-link header-register" href="${getRootLink("pages/register.html")}">Tạo tài khoản</a>
                     <a class="header-pill primary" href="${getRootLink("pages/post-job.html")}">Đăng tin ↗</a>
                 </div>
             </div>
@@ -128,7 +132,34 @@ function renderHeader() {
     menuButton.addEventListener("click", function () {
         const isOpen = mainNav.classList.toggle("open");
         menuButton.setAttribute("aria-expanded", String(isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "Đóng menu" : "Mở menu");
     });
+
+    mainNav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            mainNav.classList.remove("open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Mở menu");
+        });
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && mainNav.classList.contains("open")) {
+            mainNav.classList.remove("open");
+            menuButton.setAttribute("aria-expanded", "false");
+            menuButton.setAttribute("aria-label", "Mở menu");
+            menuButton.focus();
+        }
+    });
+
+    const siteHeader = header.querySelector(".site-header");
+
+    function updateHeaderScrollState() {
+        siteHeader.classList.toggle("is-scrolled", window.scrollY > 12);
+    }
+
+    updateHeaderScrollState();
+    window.addEventListener("scroll", updateHeaderScrollState, { passive: true });
 }
 
 function renderFooter() {
@@ -155,12 +186,14 @@ function renderFooter() {
                         <a href="${getRootLink("pages/categories.html")}">Ngành nghề</a>
                         <a href="${getRootLink("pages/saved.html")}">Việc đã lưu</a>
                         <a href="${getRootLink("pages/applications.html")}">Đơn ứng tuyển</a>
+                        <a href="${getRootLink("pages/create-cv.html")}">Tạo CV nháp</a>
                     </div>
                     <div class="footer-column">
                         <h3>For Employers</h3>
                         <a href="${getRootLink("pages/post-job.html")}">Đăng tin tuyển dụng</a>
                         <a href="${getRootLink("pages/companies.html")}">Doanh nghiệp</a>
                         <a href="${getRootLink("pages/contact.html")}">Liên hệ</a>
+                        <a href="${getRootLink("pages/admin.html")}">Bảng điều khiển demo</a>
                     </div>
                     <div class="footer-column">
                         <h3>Little Notes</h3>
@@ -185,6 +218,25 @@ function updateSavedCount() {
     if (savedCount) {
         savedCount.textContent = count;
     }
+}
+
+function updateSaveButtons() {
+    const savedJobs = getSavedJobs();
+
+    document.querySelectorAll("[data-save-job]").forEach(function (button) {
+        const isSaved = savedJobs.includes(button.dataset.saveJob);
+        const job = getJob(button.dataset.saveJob);
+        const jobTitle = job ? job.title : "công việc";
+
+        button.classList.toggle("is-saved", isSaved);
+        button.setAttribute("aria-pressed", String(isSaved));
+        button.setAttribute("aria-label", (isSaved ? "Bỏ lưu " : "Lưu ") + jobTitle);
+        if (button.classList.contains("save-button")) {
+            button.textContent = isSaved ? "♥" : "♡";
+        } else {
+            button.textContent = isSaved ? "♥ Đã lưu" : "♡ Lưu công việc";
+        }
+    });
 }
 
 function renderCategoryCards(containerId) {
@@ -217,7 +269,7 @@ function renderJobCard(job) {
         <article class="job-card">
             <div class="job-card-top">
                 <span class="company-mark mark-${job.color}">${job.logo}</span>
-                <button class="save-button ${isSaved ? "is-saved" : ""}" type="button" data-save-job="${job.id}" aria-label="Lưu ${job.title}">
+                <button class="save-button ${isSaved ? "is-saved" : ""}" type="button" data-save-job="${job.id}" aria-label="${isSaved ? "Bỏ lưu" : "Lưu"} ${job.title}" aria-pressed="${isSaved}">
                     ${isSaved ? "♥" : "♡"}
                 </button>
             </div>
@@ -274,8 +326,32 @@ function renderHome() {
     const jobsContainer = document.querySelector("#home-jobs");
     const companiesContainer = document.querySelector("#home-companies");
     const articlesContainer = document.querySelector("#home-articles");
+    const featuredJobContainer = document.querySelector("#bento-feature-job-content");
+    const featuredJobLink = document.querySelector("#bento-feature-job-link");
+    const bentoCompaniesContainer = document.querySelector("#bento-companies");
+    const bentoArticleContainer = document.querySelector("#bento-article-content");
+    const bentoArticleLink = document.querySelector("#bento-journal-link");
+    const featuredJob = getAllJobs().find(function (job) {
+        return job.featured;
+    });
 
     renderCategoryCards("home-categories");
+
+    if (featuredJobContainer && featuredJob) {
+        const company = getCompany(featuredJob.companyId);
+        const companyName = company ? company.name : featuredJob.company;
+
+        featuredJobContainer.innerHTML = `
+            <h3>${featuredJob.title}</h3>
+            <p>${companyName} · ${featuredJob.location}. Một cánh cửa nhỏ để bạn bắt đầu khám phá.</p>
+            <div class="bento-feature-meta">
+                <span>${featuredJob.type}</span>
+                <span>${featuredJob.salary}</span>
+            </div>
+        `;
+
+        featuredJobLink.href = getRootLink("pages/job-detail.html") + "?id=" + featuredJob.id;
+    }
 
     if (jobsContainer) {
         jobsContainer.innerHTML = getAllJobs().filter(function (job) {
@@ -284,7 +360,38 @@ function renderHome() {
     }
 
     if (companiesContainer) {
-        companiesContainer.innerHTML = worknestCompanies.slice(0, 5).map(renderCompanyCard).join("");
+        companiesContainer.innerHTML = worknestCompanies.slice(0, 4).map(renderCompanyCard).join("");
+    }
+
+    if (bentoCompaniesContainer) {
+        bentoCompaniesContainer.innerHTML = worknestCompanies.slice(0, 3).map(renderCompanyCard).join("");
+    }
+
+    if (bentoArticleContainer && worknestArticles.length > 0) {
+        const article = worknestArticles[0];
+
+        bentoArticleContainer.innerHTML = `
+            <h3>${article.title}</h3>
+            <p>${article.description}</p>
+        `;
+        bentoArticleLink.href = getRootLink("pages/article-detail.html") + "?id=" + article.id;
+        bentoArticleLink.firstChild.textContent = "Đọc ghi chú ";
+    }
+
+    const savedCount = document.querySelector("#saved-job-count");
+    const jobCount = document.querySelector("#open-job-count");
+    const companyCount = document.querySelector("#company-count");
+
+    if (savedCount) {
+        savedCount.textContent = getSavedJobs().length;
+    }
+
+    if (jobCount) {
+        jobCount.textContent = getAllJobs().length;
+    }
+
+    if (companyCount) {
+        companyCount.textContent = worknestCompanies.length;
     }
 
     if (articlesContainer) {
@@ -292,6 +399,10 @@ function renderHome() {
     }
 
     const searchForm = document.querySelector("#home-search-form");
+
+    if (!searchForm) {
+        return;
+    }
 
     searchForm.addEventListener("submit", function (event) {
         event.preventDefault();
@@ -314,6 +425,63 @@ function renderHome() {
         }
 
         window.location.href = "pages/jobs.html?" + searchParams.toString();
+    });
+
+    initStorytelling();
+}
+
+function initStorytelling() {
+    const scenes = document.querySelectorAll("[data-story-scene]");
+    const stageImage = document.querySelector("#story-stage-image");
+    const stageCount = document.querySelector("#story-stage-count");
+    const stageTitle = document.querySelector("#story-stage-title");
+
+    if (!scenes.length || !stageImage || !("IntersectionObserver" in window)) {
+        return;
+    }
+
+    let activeScene = "1";
+
+    const observer = new IntersectionObserver(function (entries) {
+        const visibleScenes = entries.filter(function (entry) {
+            return entry.isIntersecting;
+        });
+
+        if (!visibleScenes.length) {
+            return;
+        }
+
+        visibleScenes.sort(function (first, second) {
+            return second.intersectionRatio - first.intersectionRatio;
+        });
+
+        const scene = visibleScenes[0].target;
+        const sceneNumber = scene.dataset.storyScene;
+
+        if (sceneNumber === activeScene) {
+            return;
+        }
+
+        activeScene = sceneNumber;
+        scenes.forEach(function (item) {
+            item.classList.toggle("is-active", item === scene);
+        });
+
+        stageImage.classList.add("is-changing");
+        stageImage.src = scene.dataset.storyImage;
+        stageCount.textContent = "0" + sceneNumber + " / 05";
+        stageTitle.textContent = scene.dataset.storyTitle;
+
+        window.setTimeout(function () {
+            stageImage.classList.remove("is-changing");
+        }, 180);
+    }, {
+        rootMargin: "-42% 0px -42% 0px",
+        threshold: [0, 0.25, 0.5, 0.75, 1]
+    });
+
+    scenes.forEach(function (scene) {
+        observer.observe(scene);
     });
 }
 
@@ -430,7 +598,7 @@ function renderJobDetail() {
         <p>${job.type}</p>
         <p>Nhà tuyển dụng: ${companyName}</p>
         <button class="button button-dark" id="apply-job-button" type="button">Ứng tuyển demo ↗</button>
-        <button class="button button-outline" data-save-job="${job.id}" type="button">${saved ? "♥ Đã lưu" : "♡ Lưu công việc"}</button>
+        <button class="button button-outline" data-save-job="${job.id}" type="button" aria-pressed="${saved}" aria-label="${saved ? "Bỏ lưu" : "Lưu"} ${job.title}">${saved ? "♥ Đã lưu" : "♡ Lưu công việc"}</button>
         <p class="filter-note">Đây là dữ liệu minh họa, chưa gửi hồ sơ tới doanh nghiệp.</p>
     `;
 
@@ -597,6 +765,104 @@ function renderApplicationsPage() {
     empty.classList.toggle("hidden", applications.length > 0);
 }
 
+function renderAdminPage() {
+    const jobs = getAllJobs();
+    const companies = worknestCompanies;
+    const applications = getApplications();
+    const extraJobs = readData("worknest_extra_jobs", []);
+
+    document.querySelector("#admin-job-count").textContent = jobs.length;
+    document.querySelector("#admin-company-count").textContent = companies.length;
+    document.querySelector("#admin-new-job-count").textContent = extraJobs.length;
+    document.querySelector("#admin-application-count").textContent = applications.length;
+
+    const jobsList = document.querySelector("#admin-jobs-list");
+    const jobRows = jobs.map(function (job) {
+        const company = getCompany(job.companyId);
+        const row = document.createElement("tr");
+        const titleCell = document.createElement("td");
+        const companyCell = document.createElement("td");
+        const locationCell = document.createElement("td");
+        const typeCell = document.createElement("td");
+        const actionCell = document.createElement("td");
+        const detailLink = document.createElement("a");
+
+        titleCell.textContent = job.title;
+        companyCell.textContent = company ? company.name : (job.company || "—");
+        locationCell.textContent = job.location;
+        typeCell.textContent = job.type;
+        detailLink.className = "admin-row-link";
+        detailLink.href = "job-detail.html?id=" + encodeURIComponent(job.id);
+        detailLink.textContent = "Chi tiết ↗";
+        actionCell.append(detailLink);
+        row.append(titleCell, companyCell, locationCell, typeCell, actionCell);
+
+        return row;
+    });
+
+    jobsList.replaceChildren.apply(jobsList, jobRows);
+
+    if (jobRows.length === 0) {
+        const emptyRow = document.createElement("tr");
+        const emptyCell = document.createElement("td");
+
+        emptyCell.colSpan = 5;
+        emptyCell.textContent = "Chưa có tin trong dữ liệu demo.";
+        emptyRow.append(emptyCell);
+        jobsList.append(emptyRow);
+    }
+
+    const applicationList = document.querySelector("#admin-applications-list");
+    const recentApplications = applications.slice(-4).reverse();
+
+    if (recentApplications.length === 0) {
+        const emptyNote = document.createElement("p");
+        emptyNote.className = "admin-empty-note";
+        emptyNote.textContent = "Chưa có đơn ứng tuyển demo trên trình duyệt này.";
+        applicationList.replaceChildren(emptyNote);
+    } else {
+        const activityItems = recentApplications.map(function (application) {
+            const item = document.createElement("article");
+            const title = document.createElement("h3");
+            const detail = document.createElement("p");
+            const status = document.createElement("span");
+
+            item.className = "admin-activity-item";
+            title.textContent = application.title;
+            detail.textContent = (application.company || "Worknest") + " · " + (application.date || "");
+            status.className = "admin-activity-status";
+            status.textContent = application.status || "Demo";
+            item.append(title, detail, status);
+
+            return item;
+        });
+
+        applicationList.replaceChildren.apply(applicationList, activityItems);
+    }
+
+    const companyList = document.querySelector("#admin-companies-list");
+    const companyItems = companies.map(function (company) {
+        const item = document.createElement("a");
+        const mark = document.createElement("span");
+        const name = document.createElement("strong");
+        const category = document.createElement("span");
+        const arrow = document.createElement("span");
+
+        item.className = "admin-company-item";
+        item.href = "company-detail.html?id=" + encodeURIComponent(company.id);
+        mark.className = "company-mark mark-" + company.color;
+        mark.textContent = company.mark;
+        name.textContent = company.name;
+        category.textContent = company.category;
+        arrow.textContent = "↗";
+        item.append(mark, name, category, arrow);
+
+        return item;
+    });
+
+    companyList.replaceChildren.apply(companyList, companyItems);
+}
+
 function saveJob(jobId) {
     let savedJobs = getSavedJobs();
 
@@ -612,11 +878,16 @@ function saveJob(jobId) {
 
     saveData("worknest_saved_jobs", savedJobs);
     updateSavedCount();
+    updateSaveButtons();
+
+    const homeSavedCount = document.querySelector("#saved-job-count");
+
+    if (homeSavedCount) {
+        homeSavedCount.textContent = savedJobs.length;
+    }
 
     if (currentPage === "saved") {
         renderSavedPage();
-    } else if (currentPage === "home") {
-        renderHome();
     } else if (currentPage === "jobs") {
         filterJobs();
     } else if (currentPage === "job-detail") {
@@ -742,6 +1013,89 @@ function handlePostJobForm() {
     });
 }
 
+function renderCVPage() {
+    const form = document.querySelector("#cv-form");
+
+    if (!form) {
+        return;
+    }
+
+    const savedCV = readData("worknest_demo_cv", {}) || {};
+    const fields = ["name", "headline", "email", "summary", "skills", "education"];
+    const preview = {
+        name: document.querySelector("#cv-preview-name"),
+        headline: document.querySelector("#cv-preview-headline"),
+        email: document.querySelector("#cv-preview-email"),
+        summary: document.querySelector("#cv-preview-summary"),
+        skills: document.querySelector("#cv-preview-skills"),
+        education: document.querySelector("#cv-preview-education")
+    };
+    const placeholders = {
+        name: "Tên của bạn",
+        headline: "Vai trò bạn đang hướng tới",
+        email: "ban@example.com",
+        summary: "Một vài dòng về điều bạn yêu thích, những gì bạn đang học và nơi bạn muốn bắt đầu.",
+        education: "Thêm một lớp học, hoạt động hoặc dự án bạn muốn chia sẻ."
+    };
+
+    fields.forEach(function (fieldName) {
+        if (savedCV[fieldName]) {
+            form.elements[fieldName].value = savedCV[fieldName];
+        }
+    });
+
+    function updatePreview() {
+        const formData = new FormData(form);
+
+        preview.name.textContent = formData.get("name") || placeholders.name;
+        preview.headline.textContent = formData.get("headline") || placeholders.headline;
+        preview.summary.textContent = formData.get("summary") || placeholders.summary;
+        preview.education.textContent = formData.get("education") || placeholders.education;
+        preview.email.textContent = formData.get("email") || placeholders.email;
+        preview.email.href = formData.get("email") ? "mailto:" + formData.get("email") : "#";
+
+        const skills = String(formData.get("skills") || "")
+            .split(",")
+            .map(function (skill) {
+                return skill.trim();
+            })
+            .filter(Boolean)
+            .slice(0, 10);
+
+        preview.skills.replaceChildren();
+
+        if (skills.length === 0) {
+            skills.push("Kỹ năng của bạn");
+        }
+
+        skills.forEach(function (skill) {
+            const item = document.createElement("li");
+            item.textContent = skill;
+            preview.skills.append(item);
+        });
+    }
+
+    form.addEventListener("input", updatePreview);
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const formData = new FormData(form);
+        const cvDraft = {};
+
+        fields.forEach(function (fieldName) {
+            cvDraft[fieldName] = String(formData.get(fieldName) || "").trim();
+        });
+
+        saveData("worknest_demo_cv", cvDraft);
+        showToast("Đã lưu bản nháp trên trình duyệt này.");
+    });
+
+    document.querySelector("#cv-print").addEventListener("click", function () {
+        window.print();
+    });
+
+    updatePreview();
+}
+
 document.addEventListener("click", function (event) {
     const saveButton = event.target.closest("[data-save-job]");
 
@@ -791,6 +1145,14 @@ if (currentPage === "saved") {
 
 if (currentPage === "applications") {
     renderApplicationsPage();
+}
+
+if (currentPage === "create-cv") {
+    renderCVPage();
+}
+
+if (currentPage === "admin") {
+    renderAdminPage();
 }
 
 handleContactForm();

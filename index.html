@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#c9e9ff">
-    <meta name="description" content="Worknest — tìm nơi để nở hoa, kết nối với những cơ hội nghề nghiệp phù hợp.">
-    <title>Worknest — Find your sunshine</title>
+    <meta name="theme-color" content="#d5e9fa">
+    <meta name="description" content="Worknest — khám phá công việc, đội ngũ và hướng đi phù hợp với nhịp riêng của bạn.">
+    <title>Worknest — Find your place, bloom your way</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,35 +16,33 @@
     <div id="site-header"></div>
 
     <main>
-        <section class="hero-section" id="home">
-            <div class="hero-sky"></div>
-            <div class="hero-sun-glow"></div>
+        <section class="hero-section dream-hero" id="home">
+            <div class="hero-sky" aria-hidden="true"></div>
+            <div class="hero-sun-glow" aria-hidden="true"></div>
             <div class="hero-content page-width">
                 <div class="hero-copy">
-                    <p class="eyebrow"><span class="eyebrow-dot"></span> WORKNEST FIELD NOTES / 001</p>
+                    <p class="eyebrow"><span class="eyebrow-dot"></span> DREAMSCAPE / FIELD NOTES 001</p>
                     <h1>Tìm nơi để<br><span class="script-word">nở hoa.</span></h1>
-                    <p class="hero-description">
-                        Một công việc phù hợp có thể mở ra cả bầu trời mới. Khám phá cơ hội, tìm nhịp điệu riêng và bắt đầu từ điều nhỏ nhất.
-                    </p>
+                    <p class="hero-description">Một công việc phù hợp có thể mở ra cả bầu trời mới. Khám phá cơ hội, gặp những đội ngũ thú vị và bắt đầu theo nhịp của riêng bạn.</p>
                     <div class="hero-quick-links">
-                        <a class="button button-blue" href="pages/jobs.html">Khám phá việc làm <span>↗</span></a>
-                        <a class="quiet-link" href="pages/about.html">Câu chuyện Worknest <span>→</span></a>
+                        <a class="button button-blue" href="pages/jobs.html">Khám phá cơ hội <span>↗</span></a>
+                        <a class="quiet-link" href="#story">Câu chuyện Worknest <span>↓</span></a>
                     </div>
-                    <p class="hero-signature">Connecting talent with opportunity.</p>
+                    <p class="hero-signature">Connecting Talent With Opportunity.</p>
                 </div>
 
-                <div class="hero-art" aria-label="Minh họa bầu trời, đồng cỏ và chú mèo mặt trời">
-                    <div class="hero-orbit orbit-one"></div>
-                    <div class="hero-orbit orbit-two"></div>
+                <div class="hero-art" aria-label="Bầu trời và đồng cỏ trong thế giới Worknest">
+                    <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+                    <div class="hero-orbit orbit-two" aria-hidden="true"></div>
                     <div class="hero-art-image">
-                        <img src="assets/sun-cat.webp" alt="Chú mèo nhỏ tỏa sáng giữa bầu trời và đồng cỏ">
+                        <img src="assets/sun-cat.webp" alt="Chú mèo mặt trời giữa bầu trời xanh và đồng cỏ">
                     </div>
-                    <div class="floating-cloud cloud-one">✧</div>
-                    <div class="floating-cloud cloud-two">☁</div>
-                    <div class="hero-sticker sticker-dream">DREAM<br>IN COLOR <span>✳</span></div>
-                    <div class="mini-desktop">
+                    <span class="floating-cloud cloud-one" aria-hidden="true">✧</span>
+                    <span class="floating-cloud cloud-two" aria-hidden="true">☁</span>
+                    <div class="hero-sticker sticker-dream">A LITTLE<br>WORLD OF IDEAS <span>✳</span></div>
+                    <div class="mini-desktop" aria-label="Một góc làm việc hoài niệm">
                         <div class="mini-desktop-top"><span>WORKNEST.EXE</span><span>— □ ×</span></div>
-                        <img src="assets/windows-desktop.webp" alt="Màn hình máy tính phong cách Windows cổ điển">
+                        <img src="assets/windows-desktop.webp" alt="Màn hình máy tính với bầu trời và đồng cỏ">
                         <div class="mini-desktop-bottom"><span>My sunny workspace</span><span>ONLINE ●</span></div>
                     </div>
                     <span class="art-coordinate coordinate-one">16°03' N / 108°12' E</span>
@@ -52,16 +50,16 @@
                 </div>
             </div>
 
-            <form class="hero-search page-width" id="home-search-form">
+            <form class="hero-search page-width" id="home-search-form" role="search">
                 <label class="search-field search-keyword">
-                    <span class="search-icon">⌕</span>
+                    <span class="search-icon" aria-hidden="true">⌕</span>
                     <span class="search-field-inner">
                         <span class="field-caption">Bạn đang tìm điều gì?</span>
                         <input id="home-keyword" type="search" placeholder="VD: UI Designer, Marketing...">
                     </span>
                 </label>
                 <label class="search-field">
-                    <span class="search-icon">⌖</span>
+                    <span class="search-icon" aria-hidden="true">⌖</span>
                     <span class="search-field-inner">
                         <span class="field-caption">Địa điểm</span>
                         <select id="home-location">
@@ -74,7 +72,7 @@
                     </span>
                 </label>
                 <label class="search-field">
-                    <span class="search-icon">▤</span>
+                    <span class="search-icon" aria-hidden="true">▤</span>
                     <span class="search-field-inner">
                         <span class="field-caption">Hình thức</span>
                         <select id="home-type">
@@ -86,7 +84,7 @@
                         </select>
                     </span>
                 </label>
-                <button class="button button-dark search-submit" type="submit">Tìm cơ hội <span>↗</span></button>
+                <button class="button button-dark search-submit" type="submit">Tìm công việc <span>↗</span></button>
             </form>
 
             <div class="hero-bottom page-width">
@@ -96,30 +94,179 @@
             </div>
         </section>
 
-        <div class="skyline-ticker" aria-label="Lĩnh vực nghề nghiệp">
-            <span>DESIGN <i>✿</i></span>
-            <span>TECHNOLOGY <i>✳</i></span>
-            <span>PEOPLE <i>♡</i></span>
-            <span>CREATIVE <i>☼</i></span>
-            <span>BUSINESS <i>↗</i></span>
-            <span>GROW AT YOUR OWN PACE <i>✧</i></span>
+        <div class="skyline-ticker" aria-label="Một vài lĩnh vực nghề nghiệp">
+            <span>DESIGN <i aria-hidden="true">✿</i></span>
+            <span>TECHNOLOGY <i aria-hidden="true">✳</i></span>
+            <span>PEOPLE <i aria-hidden="true">♡</i></span>
+            <span>CREATIVE <i aria-hidden="true">☼</i></span>
+            <span>BUSINESS <i aria-hidden="true">↗</i></span>
+            <span>GROW AT YOUR OWN PACE <i aria-hidden="true">✧</i></span>
         </div>
 
-        <section class="section section-categories page-width" id="discover">
-            <div class="section-meta"><span>02 / FIND YOUR LITTLE CORNER</span><span>CHOOSE A DIRECTION, NOT A DESTINATION</span></div>
-            <div class="section-heading split-heading">
+        <section class="section bento-section page-width" id="discover">
+            <div class="section-meta"><span>02 / YOUR LITTLE WORLD</span><span>EXPLORE AT YOUR OWN PACE</span></div>
+            <div class="editorial-heading">
                 <div>
-                    <p class="section-kicker">YOUR KIND OF WORK</p>
+                    <p class="section-kicker">A MAP WITH ROOM TO WANDER</p>
                     <h2>Mỗi người một<br><span class="script-word small-script">mảnh ghép.</span></h2>
                 </div>
-                <p class="section-lead">Có người thích tạo ra thứ mới. Có người thích giải quyết vấn đề. Còn bạn, điều gì khiến mình thấy đang ở đúng nơi?</p>
+                <p class="section-lead">Từ một công việc khiến bạn tò mò đến một đội ngũ bạn muốn gặp — hãy bắt đầu ở nơi cảm thấy gần gũi nhất.</p>
             </div>
-            <div class="category-grid" id="home-categories"></div>
+
+            <div class="bento-grid">
+                <article class="bento-card bento-feature-job">
+                    <img class="bento-feature-image" src="assets/sun-cat.webp" alt="Chú mèo mặt trời trong khung cảnh đồng cỏ Worknest">
+                    <div class="bento-feature-wash" aria-hidden="true"></div>
+                    <div class="bento-feature-content">
+                        <p class="bento-label"><span class="bento-live-dot"></span> A LITTLE OPEN DOOR</p>
+                        <div id="bento-feature-job-content">
+                            <h3>Một nơi mới đang chờ bạn</h3>
+                            <p>Khám phá những cơ hội được tuyển chọn trong bản demo Worknest.</p>
+                        </div>
+                        <a class="button button-dark" id="bento-feature-job-link" href="pages/jobs.html">Xem việc làm <span>↗</span></a>
+                    </div>
+                    <span class="bento-orbit-note" aria-hidden="true">01 / BEGIN ANYWHERE</span>
+                </article>
+
+                <section class="bento-card bento-categories-card" aria-labelledby="bento-categories-title">
+                    <div class="bento-card-heading">
+                        <div>
+                            <p class="bento-label">FIND YOUR CORNER</p>
+                            <h3 id="bento-categories-title">Bạn muốn thử điều gì?</h3>
+                        </div>
+                        <span class="bento-card-symbol" aria-hidden="true">✳</span>
+                    </div>
+                    <div class="bento-category-grid" id="home-categories"></div>
+                    <a class="bento-text-link" href="pages/categories.html">Xem tất cả lĩnh vực <span>↗</span></a>
+                </section>
+
+                <a class="bento-card bento-cv-card" href="pages/create-cv.html">
+                    <div class="bento-card-heading">
+                        <div>
+                            <p class="bento-label">MAKE IT YOURS</p>
+                            <h3>Hồ sơ mang dấu ấn của bạn</h3>
+                        </div>
+                        <span class="bento-card-symbol" aria-hidden="true">✎</span>
+                    </div>
+                    <div class="resume-preview" aria-hidden="true">
+                        <div class="resume-preview-top"><span></span><span></span></div>
+                        <div class="resume-preview-name">Your next chapter</div>
+                        <div class="resume-preview-line long"></div>
+                        <div class="resume-preview-line medium"></div>
+                        <div class="resume-preview-bottom"><span></span><span></span><span></span></div>
+                    </div>
+                    <span class="bento-text-link">Tạo bản CV nháp <span>↗</span></span>
+                </a>
+
+                <section class="bento-card bento-company-card" aria-labelledby="bento-company-title">
+                    <div class="bento-card-heading">
+                        <div>
+                            <p class="bento-label">PEOPLE BEHIND THE PLACES</p>
+                            <h3 id="bento-company-title">Gặp những đội ngũ thú vị</h3>
+                        </div>
+                        <a class="bento-round-link" href="pages/companies.html" aria-label="Khám phá tất cả doanh nghiệp">↗</a>
+                    </div>
+                    <div class="bento-company-list" id="bento-companies"></div>
+                </section>
+
+                <article class="bento-card bento-journal-card" id="bento-journal">
+                    <div class="journal-sun-mark" aria-hidden="true">☼</div>
+                    <p class="bento-label">A NOTE FOR YOUR JOURNEY</p>
+                    <div id="bento-article-content">
+                        <h3>Những ghi chú nhỏ cho một khởi đầu mới</h3>
+                        <p>Ý tưởng về hồ sơ, phỏng vấn và những lựa chọn nghề nghiệp đầu tiên.</p>
+                    </div>
+                    <a class="bento-text-link" id="bento-journal-link" href="pages/career-advice.html">Ghé góc ghi chú <span>↗</span></a>
+                </article>
+
+                <a class="bento-card bento-saved-card" href="pages/saved.html">
+                    <span class="bento-card-symbol" aria-hidden="true">♡</span>
+                    <p class="bento-label">KEEP A LITTLE LIST</p>
+                    <p class="bento-saved-count"><span id="saved-job-count">0</span><span>công việc</span></p>
+                    <span class="bento-text-link">Cơ hội bạn đã lưu <span>↗</span></span>
+                </a>
+
+                <div class="bento-card bento-count-card">
+                    <p class="bento-label">A SMALL DEMO UNIVERSE</p>
+                    <div class="bento-counts">
+                        <p><strong id="open-job-count">0</strong><span>cơ hội mẫu</span></p>
+                        <span class="bento-count-divider" aria-hidden="true"></span>
+                        <p><strong id="company-count">0</strong><span>đội ngũ</span></p>
+                    </div>
+                    <span class="bento-count-footnote">Số lượng trong dữ liệu minh họa</span>
+                </div>
+
+                <a class="bento-card bento-employer-card" href="pages/post-job.html">
+                    <span class="bento-employer-stamp" aria-hidden="true">HELLO<br>EMPLOYERS</span>
+                    <p class="bento-label">FOR THE PEOPLE BUILDING TEAMS</p>
+                    <h3>Mời một người mới<br>vào câu chuyện của bạn.</h3>
+                    <span class="bento-text-link">Đăng tin tuyển dụng <span>↗</span></span>
+                </a>
+            </div>
         </section>
 
-        <section class="section jobs-section" id="featured-jobs">
+        <section class="story-section" id="story">
+            <div class="page-width story-intro">
+                <div class="section-meta"><span>03 / EVERY JOURNEY BEGINS SOMEWHERE</span><span>A WORKNEST FIELD GUIDE</span></div>
+                <p class="section-kicker">A SMALL WORLD, WITH ROOM TO GROW</p>
+                <h2>Chậm một nhịp,<br><span class="script-word">thấy thêm lối đi.</span></h2>
+                <p>Không có một con đường giống nhau cho tất cả. Hãy đi qua những khung cảnh nhỏ và tìm điều khiến bạn muốn bước tiếp.</p>
+            </div>
+
+            <div class="story-layout page-width">
+                <div class="story-scenes">
+                    <article class="story-scene is-active" data-story-scene="1" data-story-title="A world of possibilities" data-story-image="assets/sky-leaves.webp">
+                        <p class="story-scene-index">SCENE 01 <span>— A WORLD OF POSSIBILITIES</span></p>
+                        <h3>Mọi hành trình lớn<br>bắt đầu từ một <span class="script-word">ý nghĩ nhỏ.</span></h3>
+                        <p>Có thể chỉ là một điều bạn muốn thử, một câu hỏi đang giữ trong đầu, hay một ngày bạn muốn làm khác đi.</p>
+                        <img class="story-scene-art" src="assets/sky-leaves.webp" alt="Ánh nắng xuyên qua mây trắng trên nền trời xanh">
+                    </article>
+                    <article class="story-scene" data-story-scene="2" data-story-title="Discover yourself" data-story-image="assets/meadow-bunny-reference.webp">
+                        <p class="story-scene-index">SCENE 02 <span>— DISCOVER YOURSELF</span></p>
+                        <h3>Tìm điều khiến<br>bạn thấy <span class="script-word">mình đang sống.</span></h3>
+                        <p>Khám phá những lĩnh vực hợp với điều bạn thích học, kỹ năng bạn có và cách bạn muốn làm việc.</p>
+                        <img class="story-scene-art" src="assets/meadow-bunny-reference.webp" alt="Thỏ nhỏ giữa đồng cỏ và bầu trời mơ màng">
+                    </article>
+                    <article class="story-scene" data-story-scene="3" data-story-title="Find your place" data-story-image="assets/windows-desktop.webp">
+                        <p class="story-scene-index">SCENE 03 <span>— FIND YOUR PLACE</span></p>
+                        <h3>Chỗ tiếp theo<br>có thể là <span class="script-word">của bạn.</span></h3>
+                        <p>Tìm hiểu về công việc, con người và những đội ngũ đang cùng nhau xây dựng điều có ích.</p>
+                        <img class="story-scene-art" src="assets/windows-desktop.webp" alt="Màn hình máy tính cổ điển mở ra khung cảnh đồng cỏ">
+                    </article>
+                    <article class="story-scene" data-story-scene="4" data-story-title="Grow at your own pace" data-story-image="assets/dreamy-y2k-reference.webp">
+                        <p class="story-scene-index">SCENE 04 <span>— GROW AT YOUR OWN PACE</span></p>
+                        <h3>Không có một cách<br>duy nhất để <span class="script-word">trưởng thành.</span></h3>
+                        <p>Mỗi bản nháp, cuộc trò chuyện và lần thử sức đều có thể giúp bạn hiểu thêm điều mình cần.</p>
+                        <img class="story-scene-art" src="assets/dreamy-y2k-reference.webp" alt="Moodboard Y2K với màu trời, sắc cỏ và kiểu chữ vui tươi">
+                    </article>
+                    <article class="story-scene" data-story-scene="5" data-story-title="Start your story" data-story-image="assets/sun-cat.webp">
+                        <p class="story-scene-index">SCENE 05 <span>— START YOUR STORY</span></p>
+                        <h3>Câu chuyện của bạn<br>bắt đầu <span class="script-word">từ đây.</span></h3>
+                        <p>Chọn một bước nhỏ cho hôm nay. Worknest sẽ ở đây để bạn tiếp tục khám phá.</p>
+                        <img class="story-scene-art" src="assets/sun-cat.webp" alt="Chú mèo mặt trời mỉm cười trên đồng cỏ">
+                        <a class="button button-blue story-mobile-link" href="pages/jobs.html">Explore opportunities <span>↗</span></a>
+                    </article>
+                </div>
+
+                <aside class="story-stage" aria-label="Hình minh họa thay đổi theo câu chuyện">
+                    <div class="story-stage-frame">
+                        <img id="story-stage-image" src="assets/sky-leaves.webp" alt="">
+                        <span class="story-stage-sticker" aria-hidden="true">TAKE<br>YOUR TIME ✳</span>
+                        <span class="story-stage-coordinate">WORKNEST / FIELD NOTES</span>
+                    </div>
+                    <div class="story-stage-caption" aria-live="polite">
+                        <span id="story-stage-count">01 / 05</span>
+                        <p id="story-stage-title">A world of possibilities</p>
+                        <span class="story-stage-star" aria-hidden="true">✳</span>
+                    </div>
+                    <a class="button button-dark story-desktop-link" href="pages/jobs.html">Explore opportunities <span>↗</span></a>
+                </aside>
+            </div>
+        </section>
+
+        <section class="section featured-jobs-section" id="featured-jobs">
             <div class="page-width">
-                <div class="section-meta"><span>03 / LITTLE OPEN DOORS</span><span>FRESH OPPORTUNITIES</span></div>
+                <div class="section-meta"><span>04 / LITTLE OPEN DOORS</span><span>FRESH OPPORTUNITIES</span></div>
                 <div class="section-heading section-heading-row">
                     <div>
                         <p class="section-kicker">A FEW PLACES TO START</p>
@@ -131,8 +278,8 @@
             </div>
         </section>
 
-        <section class="section companies-section page-width">
-            <div class="section-meta"><span>04 / PEOPLE BEHIND THE PLACES</span><span>MEET YOUR NEXT TEAM</span></div>
+        <section class="section companies-section page-width" id="meet-places">
+            <div class="section-meta"><span>05 / PEOPLE BEHIND THE PLACES</span><span>MEET YOUR NEXT TEAM</span></div>
             <div class="section-heading section-heading-row">
                 <div>
                     <p class="section-kicker">GOOD PEOPLE, GOOD PLACES</p>
@@ -143,23 +290,8 @@
             <div class="company-grid" id="home-companies"></div>
         </section>
 
-        <section class="process-section">
-            <div class="page-width process-inner">
-                <div class="process-title">
-                    <p class="section-kicker">A SMALL GUIDE</p>
-                    <h2>Ba bước nhỏ,<br><span class="script-word small-script">một hành trình mới.</span></h2>
-                    <p>Không cần phải biết hết mọi thứ ngay từ đầu. Cứ bắt đầu từng bước nhé.</p>
-                </div>
-                <div class="process-list">
-                    <div class="process-item"><span class="process-number">01</span><div><h3>Ghé qua & khám phá</h3><p>Tìm những công việc khiến bạn tò mò.</p></div><span class="process-symbol">⌕</span></div>
-                    <div class="process-item"><span class="process-number">02</span><div><h3>Chọn nơi phù hợp</h3><p>Đọc kỹ thông tin và tìm hiểu về đội ngũ.</p></div><span class="process-symbol">✿</span></div>
-                    <div class="process-item"><span class="process-number">03</span><div><h3>Gửi một lời chào</h3><p>Chuẩn bị hồ sơ và bắt đầu ứng tuyển.</p></div><span class="process-symbol">↗</span></div>
-                </div>
-            </div>
-        </section>
-
         <section class="section journal-section page-width" id="journal">
-            <div class="section-meta"><span>05 / NOTES FOR YOUR JOURNEY</span><span>THE WORKNEST JOURNAL</span></div>
+            <div class="section-meta"><span>06 / NOTES FOR YOUR JOURNEY</span><span>THE WORKNEST JOURNAL</span></div>
             <div class="section-heading section-heading-row">
                 <div>
                     <p class="section-kicker">A LITTLE READ, A LITTLE GROW</p>
@@ -170,15 +302,15 @@
             <div class="article-grid" id="home-articles"></div>
         </section>
 
-        <section class="closing-section">
-            <div class="closing-cloud cloud-left"></div>
-            <div class="closing-cloud cloud-right"></div>
+        <section class="closing-section dream-closing">
+            <div class="closing-cloud cloud-left" aria-hidden="true"></div>
+            <div class="closing-cloud cloud-right" aria-hidden="true"></div>
             <div class="closing-content page-width">
                 <p class="section-kicker">YOUR NEXT CHAPTER STARTS HERE</p>
                 <h2>Ready to find your<br><span class="script-word">sunshine?</span></h2>
                 <p>Một cơ hội đúng lúc có thể làm ngày mai khác đi.</p>
                 <a class="button button-dark" href="pages/jobs.html">Bắt đầu khám phá <span>↗</span></a>
-                <img class="closing-cat" src="assets/sun-cat.webp" alt="Chú mèo mặt trời nhỏ">
+                <img class="closing-cat" src="assets/sun-cat.webp" alt="Chú mèo mặt trời nhỏ giữa đồng cỏ">
             </div>
         </section>
     </main>

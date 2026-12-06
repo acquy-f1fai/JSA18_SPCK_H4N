@@ -1,0 +1,16 @@
+WORKNEST - CAI FONT WATERMINT SCRIPT
+
+Tao da cai san CSS de Worknest tu dong su dung font Watermint.
+Ban chi can lam mot lan:
+
+1. Mo thu muc font ban da giai nen tu DaFont.
+2. Tim file WatermintScript_PERSONAL_USE_ONLY (bieu tuong file font).
+3. Copy file do vao dung thu muc assets/fonts cua Worknest.
+4. Doi ten file thanh WatermintScript.otf.
+5. Mo lai website va nhan Ctrl + F5.
+
+Luu y: Windows co the dang an duoi file. Trong File Explorer, chon View > Show > File name extensions de nhin thay .otf.
+
+Neu chua dat file font vao day, website se tu dong dung Dancing Script lam font thay the; website van hien thi binh thuong.
+
+Watermint Script trong goi nay khong duoc dong kem. Hay tuan thu giay phep cua font; ban DaFont ban tai ghi Personal Use Only.
