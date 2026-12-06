@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#c9e9ff">
+    <meta name="description" content="Tìm việc không cần vội. Hãy bắt đầu với điều bạn muốn khám phá.">
+    <title>Tìm một nơi phù hợp — Worknest</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body data-page="jobs">
+    <div id="site-header"></div>
+    <main>
+        <section class="page-hero compact-hero"><div class="page-width"><p class="eyebrow">WORKNEST DIRECTORY / 01</p><h1>Tìm một nơi<br><span class="script-word">phù hợp.</span></h1><p class="page-intro">Lọc theo điều bạn quan tâm, rồi khám phá từng cơ hội một cách thoải mái.</p></div></section><section class="page-content page-width"><div class="filter-panel"><form id="jobs-filter-form" class="filter-grid"><label class="form-field filter-wide"><span>Từ khóa</span><input id="jobs-keyword" type="search" placeholder="Tên công việc, kỹ năng hoặc công ty"></label><label class="form-field"><span>Địa điểm</span><select id="jobs-location"><option value="all">Mọi nơi</option><option value="hcm">TP. Hồ Chí Minh</option><option value="hanoi">Hà Nội</option><option value="danang">Đà Nẵng</option><option value="remote">Từ xa</option></select></label><label class="form-field"><span>Hình thức</span><select id="jobs-type"><option value="all">Tất cả</option><option value="fulltime">Toàn thời gian</option><option value="hybrid">Hybrid</option><option value="parttime">Bán thời gian</option><option value="intern">Thực tập</option></select></label><label class="form-field"><span>Ngành nghề</span><select id="jobs-category"><option value="all">Tất cả ngành</option><option value="technology">Công nghệ</option><option value="design">Thiết kế</option><option value="creative">Sáng tạo</option><option value="business">Kinh doanh</option><option value="people">Con người</option></select></label><label class="form-field"><span>Sắp xếp</span><select id="jobs-sort"><option value="featured">Gợi ý cho bạn</option><option value="salary">Mức lương cao trước</option><option value="title">Tên công việc A–Z</option></select></label><button class="button button-dark filter-submit" type="submit">Lọc việc làm ↗</button></form></div><div class="results-heading"><div><p class="section-kicker">THE OPEN DOORS</p><h2 id="jobs-results-title">Cơ hội đang mở</h2></div><span id="jobs-results-count" class="result-count"></span></div><div class="job-grid listing-grid" id="jobs-list"></div><div class="empty-state hidden" id="jobs-empty"><span>☁</span><h3>Chưa thấy cơ hội phù hợp</h3><p>Thử đổi từ khóa hoặc bộ lọc nhé.</p><a class="button button-outline" href="jobs.html">Xem tất cả việc làm</a></div></section>
+    </main>
+    <div id="site-footer"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="../js/data.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+</html>
